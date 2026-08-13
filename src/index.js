@@ -160,6 +160,12 @@ async function generateEvidence({ env = process.env, run = execute, fileSystem =
 
   await mustRun(run, "npm", ["install", "--global", `open-kioku@${version}`], { cwd });
   const cliVersion = (await mustRun(run, "ok", ["--version"], { cwd })).trim();
+  const preflightSupport = await run("ok", ["preflight", "--help"], { cwd });
+  if (preflightSupport.code !== 0) {
+    throw new Error(
+      `open-kioku ${cliVersion} does not support preflight; install a release that includes the preflight command`,
+    );
+  }
   await mustRun(run, "ok", ["--repo", cwd, "index"], { cwd });
   const rawPreflight = await mustRun(run, "ok", ["--repo", cwd, "preflight", task, "--format", "json"], { cwd });
   const preflight = JSON.parse(rawPreflight);

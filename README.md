@@ -4,6 +4,9 @@ Run a local Open Kioku preflight in GitHub Actions and attach a concise evidence
 artifact to the workflow run. By default, the artifact contains no source
 snippets and redacts repository paths to file shapes.
 
+The action requires an `open-kioku` npm release that supports `ok preflight`.
+It exits before indexing if the selected CLI version is not compatible.
+
 ```yaml
 name: Open Kioku evidence
 

@@ -34,6 +34,7 @@ test("generated evidence is redacted and records validation exit status", async 
   const run = async (command, args, options) => {
     calls.push({ command, args, options });
     if (command === "ok" && args.includes("--version")) return { code: 0, stdout: "ok 2.3.0\n", stderr: "" };
+    if (command === "ok" && args.includes("--help")) return { code: 0, stdout: "", stderr: "" };
     if (command === "ok" && args.includes("preflight")) {
       return {
         code: 0,
@@ -91,6 +92,7 @@ test("validation commands are not run unless explicitly enabled", async () => {
   const run = async (command, args, options) => {
     calls.push({ command, args, options });
     if (command === "ok" && args.includes("--version")) return { code: 0, stdout: "ok 2.3.0\n", stderr: "" };
+    if (command === "ok" && args.includes("--help")) return { code: 0, stdout: "", stderr: "" };
     if (command === "ok" && args.includes("preflight")) {
       return { code: 0, stdout: JSON.stringify({
         verdict: "safe_to_start", confidence: "medium", confidence_score: 0.7, summary: "bounded",
@@ -111,4 +113,20 @@ test("validation commands are not run unless explicitly enabled", async () => {
   });
   assert.equal(result.report.validation.status, "not_requested");
   assert.equal(calls.some((call) => call.command === "npm test"), false);
+});
+
+test("an incompatible CLI fails before indexing", async () => {
+  const workspace = await fs.mkdtemp(path.join(os.tmpdir(), "open-kioku-action-"));
+  const run = async (command, args) => {
+    if (command === "ok" && args.includes("--version")) return { code: 0, stdout: "ok 2.3.0\n", stderr: "" };
+    if (command === "ok" && args.includes("--help")) return { code: 2, stdout: "", stderr: "unknown command" };
+    return { code: 0, stdout: "", stderr: "" };
+  };
+  await assert.rejects(
+    generateEvidence({
+      env: { GITHUB_WORKSPACE: workspace, INPUT_TASK: "adjust token lifetime", INPUT_WORKING_DIRECTORY: "." },
+      run,
+    }),
+    /does not support preflight/,
+  );
 });

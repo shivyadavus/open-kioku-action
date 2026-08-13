@@ -17,7 +17,7 @@ inputs:
   verify:
     description: Run validation commands selected by the local preflight report.
     required: false
-    default: "true"
+    default: "false"
   reveal-paths:
     description: Include repository-relative paths instead of redacted path shapes in the artifact.
     required: false

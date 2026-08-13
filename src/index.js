@@ -153,7 +153,7 @@ async function generateEvidence({ env = process.env, run = execute, fileSystem =
   const task = requiredInput(env, "INPUT_TASK");
   const cwd = resolveWorkingDirectory(workspace, env.INPUT_WORKING_DIRECTORY);
   const revealPaths = booleanInput(env.INPUT_REVEAL_PATHS || "false", "reveal-paths");
-  const verify = booleanInput(env.INPUT_VERIFY || "true", "verify");
+  const verify = booleanInput(env.INPUT_VERIFY || "false", "verify");
   const version = (env.INPUT_VERSION || "latest").trim() || "latest";
   const artifactDirectory = path.join(cwd, DEFAULT_ARTIFACT_DIRECTORY);
   await fileSystem.mkdir(artifactDirectory, { recursive: true });

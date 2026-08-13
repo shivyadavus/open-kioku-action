@@ -68,7 +68,7 @@ run. Avoid `pull_request_target` for untrusted pull requests.
 | `task` | required | Task passed to `ok preflight`. |
 | `working-directory` | `.` | Repository-relative directory to index. |
 | `version` | `latest` | npm version or tag of `open-kioku`. |
-| `verify` | `true` | Run validation commands selected by preflight. |
+| `verify` | `false` | Run validation commands selected by preflight. |
 | `reveal-paths` | `false` | Include paths instead of redacted shapes. |
 | `artifact-name` | `open-kioku-evidence` | Artifact name. |
 | `retention-days` | `14` | Artifact retention period. |

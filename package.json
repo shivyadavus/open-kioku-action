@@ -1,0 +1,13 @@
+{
+  "name": "open-kioku-action",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Privacy-safe pull-request evidence for Open Kioku",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/index.js"
+  }
+}
